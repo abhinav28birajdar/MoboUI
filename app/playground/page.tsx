@@ -5,17 +5,52 @@ import { useAppStore } from '@/store/useAppStore'
 import { components } from '@/data/components'
 import { Framework } from '@/types'
 import { FrameworkBadge } from '@/components/ui/FrameworkBadge'
-import { ExpoSnackEmbed } from '@/components/playground/ExpoSnackEmbed'
+import { io, Socket } from 'socket.io-client'
+import { LiveEmulator } from '@/components/playground/LiveEmulator'
+import { ConsolePanel } from '@/components/playground/ConsolePanel'
 import { FlutterEditor } from '@/components/playground/FlutterEditor'
-import { EmulatorFrame } from '@/components/ui/EmulatorFrame'
 import Editor from '@monaco-editor/react'
+
+let socket: Socket | null = null;
 
 export default function PlaygroundPage() {
   const { activeFramework, setActiveFramework, playgroundCode, setPlaygroundCode, activeDevice, setActiveDevice } = useAppStore()
   const [selectedComponent, setSelectedComponent] = useState(components[0].slug)
   const fw = activeFramework === 'all' ? 'expo' : activeFramework
 
+  const [emulatorStatus, setEmulatorStatus] = useState<'starting' | 'running' | 'error' | 'stopped'>('stopped')
+  const [emulatorUrl, setEmulatorUrl] = useState<string | undefined>(undefined)
+  const [logs, setLogs] = useState<Array<{ type: 'info' | 'error' | 'warn' | 'system', message: string, timestamp: number }>>([])
+
   const comp = components.find(c => c.slug === selectedComponent) || components[0]
+  
+  // Connect to the backend WebSockets emulator server
+  useEffect(() => {
+    socket = io('http://localhost:4000')
+
+    socket.on('connect', () => {
+      setLogs(prev => [...prev, { type: 'system', message: 'Connected to local Emulator Engine', timestamp: Date.now() }])
+      setEmulatorStatus('starting')
+      socket?.emit('start_session', { framework: fw })
+    })
+
+    socket.on('session_started', (data) => {
+      setEmulatorStatus('running')
+      setEmulatorUrl(data.url || 'http://localhost:8081') // mock URL for now
+      setLogs(prev => [...prev, { type: 'system', message: `Session started for ${fw}`, timestamp: Date.now() }])
+    })
+
+    socket.on('error', (err) => {
+      setEmulatorStatus('error')
+      setLogs(prev => [...prev, { type: 'error', message: err.message, timestamp: Date.now() }])
+    })
+
+    return () => {
+      if (socket) {
+        socket.disconnect()
+      }
+    }
+  }, [fw])
   
   // Set default code when component changes
   useEffect(() => {
@@ -27,6 +62,15 @@ export default function PlaygroundPage() {
       setPlaygroundCode('flutter', comp.code.flutter)
     }
   }, [selectedComponent, fw, setPlaygroundCode, comp])
+
+  // Broadcast code changes over WebSocket
+  const handleCodeChange = (newCode: string) => {
+    setPlaygroundCode(fw, newCode)
+    if (socket && emulatorStatus === 'running') {
+      const filePath = fw === 'flutter' ? 'lib/main.dart' : 'App.tsx'
+      socket.emit('update_file', { filePath, content: newCode })
+    }
+  }
 
   return (
     <div className="flex h-full w-full overflow-hidden">
@@ -57,10 +101,10 @@ export default function PlaygroundPage() {
         </div>
       </div>
 
-      {/* Panel 2: Editor */}
+      {/* Panel 2: Editor & Console */}
       <div className="flex-1 flex flex-col h-full border-r border-zinc-200 dark:border-zinc-800 bg-[#1E1E1E]">
         <div className="h-10 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 flex items-center px-4">
-          <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">{fw === 'flutter' ? 'main.dart' : 'App.tsx'}</span>
+          <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">{fw === 'flutter' ? 'lib/main.dart' : 'App.tsx'}</span>
         </div>
         <div className="flex-1 overflow-hidden relative">
            {(fw === 'expo' || fw === 'react-native') && (
@@ -69,20 +113,31 @@ export default function PlaygroundPage() {
                defaultLanguage="typescript"
                theme="vs-dark"
                value={playgroundCode[fw]}
-               onChange={(val) => setPlaygroundCode(fw, val || '')}
+               onChange={(val) => handleCodeChange(val || '')}
                options={{ minimap: { enabled: false }, fontSize: 14 }}
              />
            )}
            {fw === 'flutter' && (
-             <FlutterEditor code={playgroundCode.flutter} />
+             // Assuming FlutterEditor accepts onChange if we want it to work similarly, 
+             // but we'll stick to Monaco Editor for consistency here
+             <Editor
+               height="100%"
+               defaultLanguage="dart"
+               theme="vs-dark"
+               value={playgroundCode.flutter}
+               onChange={(val) => handleCodeChange(val || '')}
+               options={{ minimap: { enabled: false }, fontSize: 14 }}
+             />
            )}
         </div>
+        {/* Console Panel */}
+        <ConsolePanel logs={logs} />
       </div>
 
-      {/* Panel 3: Preview */}
+      {/* Panel 3: Live Preview Engine */}
       <div className="w-[400px] h-full bg-white dark:bg-zinc-950 flex flex-col hidden lg:flex">
         <div className="h-10 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 flex justify-between items-center px-4">
-           <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">Preview</span>
+           <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">Live Preview</span>
            <select 
              className="bg-transparent text-sm text-zinc-600 dark:text-zinc-400 outline-none"
              value={activeDevice}
@@ -92,20 +147,12 @@ export default function PlaygroundPage() {
              <option value="android">Pixel 8</option>
            </select>
         </div>
-        <div className="flex-1 flex items-center justify-center p-4 bg-zinc-50 dark:bg-zinc-900/30 overflow-y-auto">
-          {fw === 'flutter' ? (
-            <div className="w-[320px] h-[650px] relative">
-              <iframe
-                src={`https://dartpad.dev/embed-flutter.html?theme=dark`}
-                className="w-full h-full border-none rounded-xl"
-                title="DartPad"
-              />
-            </div>
-          ) : (
-            <div className="w-[320px] h-[650px]">
-               <ExpoSnackEmbed code={playgroundCode[fw]} platform="web" />
-            </div>
-          )}
+        <div className="flex-1 flex items-center justify-center p-4 bg-zinc-50 dark:bg-zinc-900/30 overflow-hidden">
+           <LiveEmulator 
+             status={emulatorStatus}
+             url={emulatorUrl}
+             device={activeDevice as any}
+           />
         </div>
       </div>
     </div>

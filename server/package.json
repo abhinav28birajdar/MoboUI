@@ -1,0 +1,15 @@
+{
+  "name": "moboui-emulator-backend",
+  "version": "1.0.0",
+  "description": "Backend for managing Docker containers and WebSockets for MoboUI Playground",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dockerode": "^4.0.0",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
