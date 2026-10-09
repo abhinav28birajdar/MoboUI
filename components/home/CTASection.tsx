@@ -54,7 +54,7 @@ export function CTASection() {
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> No credit card required
             </span>
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> 100% Free & MIT Licensed
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> 100% Free & Open Source
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Active community support

@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { SectionLabel } from '@/components/ui/SectionLabel'
+import { UnderTheHoodSection } from '@/components/home/UnderTheHoodSection'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -19,17 +20,6 @@ export default function AboutPage() {
     { date: 'Jun 2024', title: 'Community Launch', desc: 'Opened GitHub discussions, Discord server, and documentation site.' },
     { date: 'Sep 2024', title: '50+ Component Milestone', desc: 'Comprehensive coverage across Flutter, React Native, and Expo.' },
     { date: 'Jan 2025', title: 'v2.0 Interactive Playground', desc: 'Integrated in-browser live code playground and containerized emulators.' },
-  ]
-
-  const stack = [
-    { name: 'Next.js 15', desc: 'App Router & SSG' },
-    { name: 'React 19', desc: 'Concurrent UI Primitives' },
-    { name: 'TypeScript', desc: 'Strict End-to-End Typing' },
-    { name: 'Tailwind CSS', desc: 'Utility Design System' },
-    { name: 'Framer Motion', desc: 'Physics-Based Animations' },
-    { name: 'Radix UI', desc: 'Accessible Headless Primitives' },
-    { name: 'Zustand', desc: 'Persistent Client State' },
-    { name: 'Monaco Editor', desc: 'In-Browser IDE Engine' },
   ]
 
   return (
@@ -47,9 +37,6 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-500 pt-4">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-500" /> 100% Free & Open Source
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" /> MIT Licensed
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Zero Proprietary Lock-In
@@ -100,9 +87,21 @@ export default function AboutPage() {
 
           <div className="flex justify-center">
             <Card className="w-full max-w-md p-8 text-center flex flex-col items-center border border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/60 shadow-subtle-sm">
-              <div className="w-20 h-20 rounded-2xl bg-accent text-white flex items-center justify-center font-bold text-2xl mb-4 shadow-subtle-sm">
-                AB
-              </div>
+              <a
+                href="https://x.com/abhi28birajdar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group focus:outline-none mb-4"
+                title="Abhinav Birajdar on X (@abhi28birajdar)"
+              >
+                <img
+                  src="/Profile.png"
+                  alt="Abhinav Birajdar"
+                  width={88}
+                  height={88}
+                  className="w-22 h-22 rounded-full object-cover shadow-subtle-md border-2 border-zinc-200 dark:border-zinc-700 group-hover:scale-105 group-hover:border-accent transition-all"
+                />
+              </a>
               <h3 className="font-bold text-lg text-zinc-900 dark:text-white mb-1">Abhinav Birajdar</h3>
               <p className="text-xs text-zinc-500 mb-4">Creator & Lead Architect</p>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
@@ -119,7 +118,7 @@ export default function AboutPage() {
                   <Github className="w-4 h-4" />
                 </a>
                 <a 
-                  href="https://twitter.com/abhi28birajdar" 
+                  href="https://x.com/abhi28birajdar" 
                   target="_blank" 
                   rel="noreferrer"
                   className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
@@ -134,26 +133,7 @@ export default function AboutPage() {
       </section>
 
       {/* Tech Stack */}
-      <section className="py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">Under the Hood</h2>
-            <p className="text-xs sm:text-sm text-zinc-500 mt-1">Core technologies powering MOBOUI</p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {stack.map(tech => (
-              <div 
-                key={tech.name} 
-                className="p-4 rounded-xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/60 shadow-subtle-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
-              >
-                <h4 className="font-bold text-sm text-zinc-900 dark:text-white mb-0.5">{tech.name}</h4>
-                <p className="text-[11px] text-zinc-500">{tech.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <UnderTheHoodSection />
     </div>
   )
 }

@@ -86,17 +86,50 @@ export function Footer() {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-white mb-4">Project</h4>
             <ul className="space-y-3">
               <li><Link href="/about" className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-accent transition-colors">About MOBOUI</Link></li>
-              <li><Link href="/about" className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-accent transition-colors">License (MIT)</Link></li>
+              <li><Link href="/about" className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-accent transition-colors">Open Source</Link></li>
               <li><Link href="/about" className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-accent transition-colors">Architecture</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 gap-4">
-          <div className="flex items-center gap-2">
-            <span>MOBOUI by Abhinav Birajdar</span>
-            <span>·</span>
-            <span>Released under MIT License</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-semibold text-zinc-900 dark:text-white">MOBOUI</span>
+            <a
+              href="https://x.com/abhi28birajdar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center group/profile transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-accent rounded-full"
+              title="Abhinav Birajdar on X (@abhi28birajdar)"
+            >
+              <img
+                src="/Profile.png"
+                alt="Abhinav Birajdar"
+                width={24}
+                height={24}
+                className="w-6 h-6 rounded-full object-cover border border-zinc-200 dark:border-zinc-700 shadow-subtle-sm group-hover/profile:border-accent transition-colors"
+              />
+            </a>
+            <span>by</span>
+            <a
+              href="https://x.com/abhi28birajdar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium hover:text-zinc-900 dark:hover:text-white transition-colors"
+            >
+              Abhinav Birajdar
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700">·</span>
+            <div className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
+              <img
+                src="/ICONAPP.png"
+                alt="MOBOUI Logo"
+                width={16}
+                height={16}
+                className="w-4 h-4 rounded object-contain"
+              />
+              <span>Open Source Mobile UI</span>
+            </div>
           </div>
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

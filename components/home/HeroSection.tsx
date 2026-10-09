@@ -127,9 +127,15 @@ export function HeroSection() {
               <FrameworkBadge framework="react-native" />
               <FrameworkBadge framework="expo" />
             </div>
-            <div className="hidden sm:flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 ml-auto">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              <span>MIT Licensed</span>
+            <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 ml-auto">
+              <img
+                src="/ICONAPP.png"
+                alt="MOBOUI"
+                width={18}
+                height={18}
+                className="w-4.5 h-4.5 rounded object-contain"
+              />
+              <span>MOBOUI Core</span>
             </div>
           </motion.div>
         </div>
