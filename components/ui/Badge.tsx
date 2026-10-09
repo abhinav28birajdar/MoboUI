@@ -7,13 +7,13 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-zinc-200 dark:bg-zinc-800 text-zinc-100',
-        new: 'border-transparent bg-accent text-zinc-900 dark:text-white',
-        popular: 'border-transparent bg-warning/20 text-warning',
-        flutter: 'border-transparent bg-[#54C5F8]/20 text-[#54C5F8]',
-        expo: 'border-transparent bg-white/20 text-zinc-900 dark:text-white',
-        rn: 'border-transparent bg-[#61DAFB]/20 text-[#61DAFB]',
-        outline: 'text-zinc-100 border-zinc-700',
+        default: 'border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200',
+        new: 'border-accent/30 bg-accent/10 text-accent font-bold',
+        popular: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold',
+        flutter: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-400',
+        expo: 'border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100',
+        rn: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-400',
+        outline: 'border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 bg-transparent',
       },
     },
     defaultVariants: {

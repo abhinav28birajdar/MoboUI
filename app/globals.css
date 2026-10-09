@@ -5,19 +5,19 @@
 @layer base {
   :root {
     --color-bg-dark: #ffffff;
-    --color-bg-surface: #f4f4f5;
-    --color-bg-elevated: #e4e4e7;
-    --color-border: #e4e4e7;
-    --color-border-subtle: #d4d4d8;
+    --color-bg-surface: #f8fafc;
+    --color-bg-elevated: #ffffff;
+    --color-border: #e2e8f0;
+    --color-border-subtle: #f1f5f9;
     --color-text-primary: #09090b;
-    --color-text-secondary: #3f3f46;
+    --color-text-secondary: #52525b;
     --color-text-muted: #71717a;
-    --color-accent: #c026d3;
-    --color-accent-glow: #a21caf;
-    --color-accent-subtle: #fdf4ff;
+    --color-accent: #7c3aed;
+    --color-accent-hover: #6d28d9;
+    --color-accent-subtle: #f5f3ff;
     --color-flutter: #0284c7;
-    --color-expo: #000000;
-    --color-rn: #0ea5e9;
+    --color-expo: #09090b;
+    --color-rn: #0284c7;
     --color-success: #16a34a;
     --color-warning: #d97706;
     --color-error: #dc2626;
@@ -25,17 +25,17 @@
 
   .dark {
     --color-bg-dark: #09090b;
-    --color-bg-surface: #111113;
-    --color-bg-elevated: #1c1c1f;
+    --color-bg-surface: #111114;
+    --color-bg-elevated: #18181c;
     --color-border: #27272a;
-    --color-border-subtle: #3f3f46;
+    --color-border-subtle: #1f1f23;
     --color-text-primary: #fafafa;
     --color-text-secondary: #a1a1aa;
     --color-text-muted: #71717a;
-    --color-accent: #c026d3;
-    --color-accent-glow: #a21caf;
-    --color-accent-subtle: #4a044e;
-    --color-flutter: #54c5f8;
+    --color-accent: #8b5cf6;
+    --color-accent-hover: #a78bfa;
+    --color-accent-subtle: #1e1338;
+    --color-flutter: #38bdf8;
     --color-expo: #ffffff;
     --color-rn: #61dafb;
     --color-success: #22c55e;
@@ -43,8 +43,15 @@
     --color-error: #ef4444;
   }
 
+  * {
+    border-color: var(--color-border);
+  }
+
   body {
-    @apply bg-[var(--color-bg-dark)] text-[var(--color-text-primary)] antialiased selection:bg-fuchsia-600/30 transition-colors duration-300;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply antialiased selection:bg-purple-500/20 selection:text-purple-600 dark:selection:text-purple-300;
   }
 }
 
@@ -55,4 +62,31 @@
   .rotate-x-10 {
     transform: rotateX(10deg);
   }
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
 }

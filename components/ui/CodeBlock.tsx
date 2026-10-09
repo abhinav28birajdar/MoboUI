@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import { CopyToClipboard } from 'react-copy-to-clipboard'
-
+import { Check, Copy } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 
@@ -25,29 +25,43 @@ export function CodeBlock({ code, language = 'tsx', className, showLineNumbers =
   }
 
   return (
-    <div className={cn("relative group rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950", className)}>
-      <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+    <div className={cn("relative group rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-zinc-100", className)}>
+      <div className="flex items-center justify-between px-4 py-2 border-b border-zinc-800/80 bg-zinc-900/60 text-xs text-zinc-400 font-mono">
+        <span className="uppercase tracking-wider">{language}</span>
         <CopyToClipboard text={code} onCopy={handleCopy}>
           <button
-            className="p-2 bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-lg transition-colors border border-zinc-700"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white bg-zinc-800/80 hover:bg-zinc-700/80 transition-colors border border-zinc-700/50"
             aria-label="Copy code"
+            title="Copy code"
           >
-            {copied ? <i className="fi fi-rr-check w-4 h-4 text-success"  ></i> : <i className="fi fi-rr-copy w-4 h-4"  ></i>}
+            {copied ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-emerald-400">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5" />
+                <span>Copy</span>
+              </>
+            )}
           </button>
         </CopyToClipboard>
       </div>
+
       <SyntaxHighlighter
         language={language}
         style={vscDarkPlus}
         customStyle={{
           margin: 0,
-          padding: '1.5rem',
+          padding: '1.25rem',
           background: 'transparent',
-          fontSize: '14px',
+          fontSize: '13px',
+          lineHeight: '1.6',
           fontFamily: 'var(--font-jetbrains-mono)',
         }}
         showLineNumbers={showLineNumbers}
-        lineNumberStyle={{ minWidth: '3em', paddingRight: '1em', color: '#71717a', textAlign: 'right' }}
+        lineNumberStyle={{ minWidth: '2.5em', paddingRight: '1em', color: '#52525b', textAlign: 'right' }}
       >
         {code}
       </SyntaxHighlighter>

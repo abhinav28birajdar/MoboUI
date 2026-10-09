@@ -48,7 +48,12 @@ export interface BlogPost {
   excerpt: string
   author: Author
   publishedAt: string
+  updatedAt?: string
   readingTime: number
+  views?: number
+  likes?: number
+  featured?: boolean
+  series?: string
   tags: string[]
   content: string
   coverImage?: string
