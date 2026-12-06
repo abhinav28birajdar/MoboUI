@@ -1,0 +1,23 @@
+## Start with a task, not a screen
+
+Choose a short journey: find an item, open its details, save it, and confirm the result. Complete that journey with a screen reader and without relying on color. This exposes problems that isolated screenshots miss, such as a control whose label makes sense only beside an icon.
+
+Use labels that describe the action. “Save article” is more useful than “Heart icon.” Expose selected, expanded, disabled, and busy states when they affect what the user can do. React Native provides accessibility properties for labels, roles, and states; consult its [accessibility reference](https://reactnative.dev/docs/accessibility) for platform behavior.
+
+## Give the interface room to grow
+
+Increase the system text size, then repeat the journey. Important text should remain reachable. Prefer flexible layouts and wrapping to clipping. Check translated or unusually long strings even if the first release has only one language.
+
+A generous touch target includes the area that accepts interaction, not just the visible icon. MOBOUI aims for at least 44-point controls in its patterns. That design target is not a claim that every example has passed every accessibility standard. Check the platform’s guidance and the actual rendered hit area.
+
+## Follow focus through change
+
+When a dialog opens, users should encounter its title and relevant controls. When it closes, restore context to the control that opened it where appropriate. A status message should be discoverable without forcing the user to search the screen for new content.
+
+Test validation errors with both empty and partially completed forms. Preserve entered values, associate the explanation with the field, and make the next step clear. “Invalid input” rarely provides enough information.
+
+## Record what you tested
+
+Keep a short result for each journey: device, operating system, screen reader, text size, and any unresolved issue. Automated checks are useful, but they do not replace using the interface. Flutter’s [accessibility guidance](https://docs.flutter.dev/ui/accessibility) is a useful entry point for the framework’s semantics and testing resources.
+
+A browser phone frame helps inspect layout. Native accessibility behavior still needs native testing.

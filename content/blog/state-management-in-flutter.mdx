@@ -1,0 +1,27 @@
+## Identify the lifetime first
+
+State management becomes clearer when you ask how long a value should exist. A pressed button state may last milliseconds. A draft can last across navigation. A saved preference may need to survive restarting the application.
+
+These lifetimes do not need to share the same storage. Keeping everything in a global store makes it easy for unrelated features to become coupled.
+
+## Separate source values from derived values
+
+If a filtered list can be computed from items and a query, storing a second copy introduces another value that can become stale. Keep the inputs authoritative and derive the view where practical.
+
+For asynchronous work, model the states users experience: idle, pending, success, failure, and cancellation when relevant. Make it possible to distinguish a result from a previous request from the request currently in flight.
+
+## Design updates as small contracts
+
+A save action should describe what is being saved and what happens on failure. Avoid letting a visual component write directly into multiple unrelated stores. Keep the application-level decision near the feature that owns it.
+
+For optimistic updates, decide how to roll back and how the user will discover failure. A brief change in an icon is not enough if the application later fails to persist the action.
+
+## Validate persistence boundaries
+
+Stored data can be old, corrupted, or manually edited. Validate it before using it and include a version when the shape can change. Provide a safe migration or a clear recovery path.
+
+Browser storage is not a user account or a backup. If your application uses local storage, explain where data lives and offer export for work people may want to retain.
+
+## Choose tools after defining behavior
+
+A state library can help distribute changes and organize code, but it cannot determine ownership or persistence policy for you. Start with a few representative interactions and choose the smallest approach that keeps those contracts understandable.

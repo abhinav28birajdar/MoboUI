@@ -1,150 +1,60 @@
-'use client'
+﻿'use client'
 
-import React, { useState } from 'react'
-import { 
-  Send, 
-  Check, 
-  Heart, 
-  Sliders, 
-  Bell, 
-  Search, 
-  ChevronRight, 
-  Sparkles, 
-  User, 
-  Lock, 
-  Calendar,
-  ToggleLeft,
-  ToggleRight,
-  Eye,
-  Layers
-} from 'lucide-react'
-import { Badge } from './Badge'
+import React, { useEffect, useRef, useState } from 'react'
 import { ComponentDefinition } from '@/types'
 
-export function ComponentVisualPreview({ component }: { component: ComponentDefinition }) {
-  const [toggle, setToggle] = useState(true)
-  const [activeSegment, setActiveSegment] = useState(0)
+export interface PreviewControls { label?: string; variant?: string; size?: string; state?: string }
+const button = 'min-h-11 rounded-xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition active:scale-95 disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900'
+const surface = 'rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-800'
+const input = 'min-h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100'
 
-  // Customized visual mini-preview depending on slug or category
-  const slug = component.slug.toLowerCase()
-  const cat = component.category.toLowerCase()
-
-  if (slug.includes('button') || cat === 'buttons') {
-    return (
-      <div className="w-full h-full flex flex-col items-center justify-center p-4 gap-2.5 select-none">
-        <button className="px-4 py-2 rounded-xl bg-accent text-white text-xs font-semibold shadow-subtle-sm flex items-center gap-2 hover:bg-accent-hover transition-transform active:scale-95">
-          <Send className="w-3.5 h-3.5" />
-          <span>Tap Action</span>
-        </button>
-        <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-[11px] font-medium text-zinc-800 dark:text-zinc-200">
-            Secondary
-          </span>
-          <span className="px-2.5 py-1 rounded-lg border border-zinc-300 dark:border-zinc-700 text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
-            Outline
-          </span>
-        </div>
-      </div>
-    )
-  }
-
-  if (slug.includes('card') || cat === 'cards') {
-    return (
-      <div className="w-full h-full flex items-center justify-center p-3 select-none">
-        <div className="w-full max-w-[220px] rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-white dark:bg-zinc-800/80 p-3 shadow-subtle-sm">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-7 h-7 rounded-lg bg-accent/20 text-accent flex items-center justify-center text-xs font-bold">
-              UI
-            </div>
-            <div>
-              <p className="text-xs font-bold text-zinc-900 dark:text-white leading-tight">Card Pattern</p>
-              <p className="text-[10px] text-zinc-400">Mobile Native</p>
-            </div>
-          </div>
-          <p className="text-[10px] text-zinc-500 dark:text-zinc-400 line-clamp-1 mb-2">
-            Elevated surface with tactile feedback
-          </p>
-          <div className="flex items-center justify-between text-[10px] pt-1.5 border-t border-zinc-100 dark:border-zinc-700">
-            <span className="text-accent font-semibold">View Detail</span>
-            <ChevronRight className="w-3 h-3 text-zinc-400" />
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (slug.includes('input') || slug.includes('form') || cat === 'forms') {
-    return (
-      <div className="w-full h-full flex flex-col items-center justify-center p-4 gap-2.5 select-none max-w-[240px] mx-auto">
-        <div className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800/90 px-3 py-1.5 flex items-center gap-2 shadow-subtle-sm">
-          <Search className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-          <span className="text-xs text-zinc-400">Search items...</span>
-        </div>
-        <div className="w-full flex items-center justify-between px-1">
-          <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Enabled Switch</span>
-          <button 
-            onClick={(e) => { e.preventDefault(); setToggle(!toggle); }}
-            className={`w-8 h-4.5 rounded-full p-0.5 transition-colors ${toggle ? 'bg-accent' : 'bg-zinc-400 dark:bg-zinc-600'}`}
-          >
-            <div className={`w-3.5 h-3.5 rounded-full bg-white transition-transform ${toggle ? 'translate-x-3.5' : 'translate-x-0'}`} />
-          </button>
-        </div>
-      </div>
-    )
-  }
-
-  if (cat === 'navigation') {
-    return (
-      <div className="w-full h-full flex flex-col items-center justify-center p-4 gap-3 select-none">
-        <div className="w-full max-w-[210px] rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-1 flex shadow-subtle-sm">
-          {['Home', 'Feed', 'Profile'].map((item, idx) => (
-            <button
-              key={item}
-              onClick={(e) => { e.preventDefault(); setActiveSegment(idx); }}
-              className={`flex-1 py-1 text-[10px] font-semibold rounded-lg transition-colors ${
-                activeSegment === idx 
-                  ? 'bg-zinc-100 dark:bg-zinc-700 text-zinc-900 dark:text-white shadow-xs' 
-                  : 'text-zinc-500 hover:text-zinc-800'
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-2 text-xs text-zinc-500">
-          <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
-          <span className="text-[11px]">Tab Bar Preview</span>
-        </div>
-      </div>
-    )
-  }
-
-  if (cat === 'feedback' || slug.includes('modal') || slug.includes('alert')) {
-    return (
-      <div className="w-full h-full flex items-center justify-center p-4 select-none">
-        <div className="w-full max-w-[210px] rounded-xl border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-500/10 p-3 shadow-subtle-sm">
-          <div className="flex items-center gap-2 mb-1">
-            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span className="text-xs font-bold text-emerald-900 dark:text-emerald-200">Changes Saved</span>
-          </div>
-          <p className="text-[10px] text-emerald-700 dark:text-emerald-300 leading-tight">
-            Syncing across your local workspace.
-          </p>
-        </div>
-      </div>
-    )
-  }
-
-  // Fallback for media, data-display, typography, layout, gestures
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-4 gap-2 select-none">
-      <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
-        <Layers className="w-5 h-5" />
-      </div>
-      <div className="flex items-center gap-1.5">
-        <Badge variant="outline" className="text-[10px] py-0">{component.category}</Badge>
-        <span className="text-[10px] font-mono text-zinc-500">MOBOUI</span>
-      </div>
-    </div>
-  )
+export function ComponentVisualPreview({ component, controls = {} }: { component: ComponentDefinition; controls?: PreviewControls }) {
+  const [value, setValue] = useState('')
+  const [count, setCount] = useState(0)
+  const [active, setActive] = useState(0)
+  const [checked, setChecked] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [progress, setProgress] = useState(40)
+  const [items, setItems] = useState(['Design', 'Build', 'Ship'])
+  const [notice, setNotice] = useState('')
+  const start = useRef(0)
+  const hold = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (hold.current) clearTimeout(hold.current) }, [])
+  const slug = component.slug
+  const label = controls.label || 'Continue'
+  const disabled = controls.state === 'disabled' || controls.state === 'loading'
+  const style = { padding: controls.size === 'small' ? '8px 12px' : controls.size === 'large' ? '16px 24px' : undefined }
+  const action = (text: string) => { setNotice(text); setCount(c => c + 1) }
+  const wrap = (child: React.ReactNode) => <div className="w-full space-y-4 text-sm" data-preview={slug}>{child}{notice && <p role="status" className="rounded-lg bg-zinc-100 p-2 text-center text-xs dark:bg-zinc-700">{notice}</p>}</div>
+  const tabs = (labels = ['Home', 'Discover', 'Profile']) => <div className="flex gap-1 rounded-xl border p-1">{labels.map((item, index) => <button key={item} className={`min-h-11 flex-1 rounded-lg px-2 text-xs ${active === index ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : ''}`} onClick={() => setActive(index)} aria-pressed={active === index}>{item}</button>)}</div>
+  if (component.category === 'buttons') return wrap(<div className="flex flex-col items-center gap-3"><button disabled={disabled || slug === 'loading-button'} style={style} className={`${button} ${slug === 'secondary-button' || controls.variant === 'outline' ? '!bg-transparent !text-inherit border-2 border-current' : ''} ${slug === 'ghost-button' || controls.variant === 'ghost' ? '!bg-transparent !text-inherit' : ''} ${slug === 'floating-action-button' || slug === 'icon-button' ? '!rounded-full !w-12 !p-0' : ''} ${slug === 'gradient-button' ? '!bg-gradient-to-r from-zinc-800 to-zinc-500 !text-white' : ''}`} aria-label={slug === 'icon-button' ? 'Favorite' : undefined} onClick={() => action(`${count + 1} presses`)}>{slug === 'loading-button' || controls.state === 'loading' ? <span className="inline-flex gap-2"><span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />Loading</span> : slug === 'floating-action-button' ? '+' : slug === 'icon-button' ? '♡' : label}</button><span className="text-xs text-zinc-500">{component.name.replace(/([a-z])([A-Z])/g, '$1 $2')}</span></div>)
+  if (component.category === 'cards') return wrap(<article className={`${surface} ${slug === 'glass-card' ? 'bg-white/60 backdrop-blur-xl dark:bg-zinc-800/60' : ''}`}><div className={slug === 'horizontal-card' ? 'flex items-center gap-3' : 'space-y-3'}>{slug === 'media-card' && <div className="grid h-24 place-items-center rounded-lg bg-zinc-200 text-3xl dark:bg-zinc-700" role="img" aria-label="Mountain illustration">△</div>}{slug === 'profile-card' && <div className="grid h-12 w-12 place-items-center rounded-full bg-zinc-200 font-bold dark:bg-zinc-600">AJ</div>}<div><h3 className="font-semibold">{slug === 'profile-card' ? 'Alex Jordan' : slug === 'pricing-card' ? 'Personal plan' : slug === 'stat-card' ? 'Weekly activity' : 'Made for everyday'}</h3><p className="mt-1 text-xs text-zinc-500">{slug === 'profile-card' ? 'Mobile designer · Bengaluru' : slug === 'pricing-card' ? '$12 / month · sample pricing' : slug === 'stat-card' ? `${127 + count} completed sessions` : 'Thoughtful details, ready to make your own.'}</p></div><button className={`${button} mt-3 w-full`} onClick={() => { setChecked(!checked); if (slug === 'stat-card') setCount(count + 1) }}>{slug === 'profile-card' ? checked ? 'Following' : 'Follow' : checked ? 'Saved' : slug === 'pricing-card' ? 'Select plan' : 'Save card'}</button></div></article>)
+  if (['text-input', 'text-area', 'search-input', 'otp-input', 'date-picker', 'dropdown-select'].includes(slug)) return wrap(<label className="block space-y-2"><span className="font-medium">{slug === 'search-input' ? 'Search library' : slug === 'otp-input' ? 'Verification code' : slug === 'date-picker' ? 'Choose a date' : slug === 'dropdown-select' ? 'Framework' : 'Your message'}</span>{slug === 'text-area' ? <textarea className={input} value={value} onChange={e => setValue(e.target.value)} rows={3} /> : slug === 'dropdown-select' ? <select className={input} value={value} onChange={e => setValue(e.target.value)}><option value="">Select a framework</option><option>Flutter</option><option>React Native</option><option>Expo</option></select> : <input className={`${input} ${slug === 'otp-input' ? 'text-center tracking-[0.5em]' : ''}`} type={slug === 'date-picker' ? 'date' : slug === 'search-input' ? 'search' : 'text'} maxLength={slug === 'otp-input' ? 6 : undefined} inputMode={slug === 'otp-input' ? 'numeric' : undefined} placeholder={slug === 'otp-input' ? '000000' : 'Type here'} disabled={disabled} aria-invalid={controls.state === 'error'} value={value} onChange={e => setValue(e.target.value)} />}{slug === 'search-input' ? <ul>{['Button', 'Card', 'Switch'].filter(item => item.toLowerCase().includes(value.toLowerCase())).map(item => <li className="border-b py-2" key={item}>{item}</li>)}</ul> : <span className="block text-xs text-zinc-500">{controls.state === 'error' ? 'Please check this value.' : value ? `Current value: ${value}` : 'Your input stays in this preview.'}</span>}</label>)
+  if (slug === 'checkbox' || slug === 'switch') return wrap(<label className="flex min-h-11 items-center justify-between gap-4"><span>{slug === 'switch' ? 'Push notifications' : 'Accept preferences'}</span><input type="checkbox" role={slug === 'switch' ? 'switch' : undefined} className="h-6 w-6 accent-fuchsia-600" checked={checked} disabled={disabled} onChange={e => setChecked(e.target.checked)} /><span className="sr-only">{checked ? 'Enabled' : 'Disabled'}</span></label>)
+  if (slug === 'radio-group') return wrap(<fieldset><legend className="mb-3 font-medium">Delivery speed</legend>{['Standard', 'Express', 'Same day'].map((item, index) => <label key={item} className="flex min-h-11 items-center gap-3"><input type="radio" name={`delivery-${component.slug}`} checked={active === index} onChange={() => setActive(index)} className="accent-fuchsia-600" />{item}</label>)}</fieldset>)
+  if (slug === 'slider') return wrap(<label className="block">Volume · {progress}%<input className="my-4 w-full accent-fuchsia-600" type="range" value={progress} onChange={e => setProgress(Number(e.target.value))} /></label>)
+  if (['bottom-tab-bar', 'top-navigation-bar', 'side-nav', 'bread-crumb', 'step-indicator'].includes(slug)) return wrap(<>{slug === 'top-navigation-bar' && <header className="flex items-center justify-between border-b py-3"><button aria-label="Go back" onClick={() => setActive(Math.max(0, active - 1))}>‹</button><b>{['Overview', 'Explore', 'Account'][active]}</b><button aria-label="More actions" onClick={() => setOpen(!open)}>⋮</button></header>}{slug === 'bread-crumb' || slug === 'step-indicator' ? tabs(['1. Details', '2. Review', '3. Done']) : tabs()}<div className={surface}><h3 className="font-medium">{['Your overview', 'Explore new ideas', 'Your profile'][active]}</h3><p className="mt-2 text-xs text-zinc-500">Selected screen {active + 1}</p></div>{open && <p className={surface}>Search · Notifications · Settings</p>}</>)
+  if (['drawer-menu', 'alert-dialog', 'bottom-sheet', 'fullscreen-modal', 'confirm-dialog', 'tooltip-popover', 'backdrop', 'action-sheet', 'context-menu', 'long-press-menu'].includes(slug)) return wrap(<div className="relative min-h-40"><button className={button} onClick={() => setOpen(true)} onContextMenu={event => { event.preventDefault(); setOpen(true) }} onPointerDown={() => { if (slug === 'long-press-menu') hold.current = setTimeout(() => setOpen(true), 550) }} onPointerUp={() => { if (hold.current) clearTimeout(hold.current) }}>{slug === 'long-press-menu' ? 'Hold or tap for options' : `Open ${component.name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase()}`}</button>{open && <div className={`absolute inset-0 z-10 flex bg-black/30 ${slug === 'bottom-sheet' || slug === 'action-sheet' ? 'items-end' : 'items-center'} ${slug === 'drawer-menu' ? 'justify-start' : 'justify-center'}`}><div role="dialog" aria-label={component.name} className={`${surface} w-full space-y-3 ${slug === 'drawer-menu' ? 'max-w-[80%]' : ''}`}><h4 className="font-semibold">{slug === 'confirm-dialog' ? 'Remove saved item?' : 'Choose an action'}</h4><p className="text-xs text-zinc-500">This action affects only this preview.</p><div className="flex gap-2"><button className={button} onClick={() => { setOpen(false); action('Action confirmed') }}>Confirm</button><button className="min-h-11 rounded-lg border px-3" onClick={() => setOpen(false)}>Close</button></div></div></div>}</div>)
+  if (['heading', 'body-text', 'caption', 'code-text'].includes(slug)) return wrap(slug === 'heading' ? <h2 className="text-3xl font-bold leading-tight">Make room for<br />better ideas.</h2> : slug === 'code-text' ? <code className="block rounded-lg bg-zinc-900 p-4 font-mono text-xs text-zinc-100">const theme = {'{'} radius: 12 {'}'}</code> : <p className={slug === 'caption' ? 'text-xs text-zinc-500' : 'text-base leading-7'}>A clear type hierarchy makes small screens easier to read. Start with the information people need most.</p>)
+  if (['badge', 'tag', 'chip'].includes(slug)) return wrap(<div className="flex flex-wrap gap-2">{items.map(item => <button key={item} className="min-h-11 rounded-full border px-4 py-2" onClick={() => slug === 'badge' ? action(`${item} selected`) : setItems(items.filter(value => value !== item))}>{item}{slug !== 'badge' && ' ×'}</button>)}{items.length === 0 && <button className={button} onClick={() => setItems(['Design', 'Build', 'Ship'])}>Reset tags</button>}</div>)
+  if (slug === 'toast' || slug === 'snackbar') return wrap(<><button className={button} onClick={() => setOpen(true)}>Save changes</button>{open && <div role="status" className="flex items-center justify-between rounded-lg bg-zinc-900 p-3 text-white"><span>Changes saved</span><button className="ml-4 min-h-11" onClick={() => { setOpen(false); action('Save undone') }}>Undo</button></div>}</>)
+  if (slug === 'progress-bar') return wrap(<><label className="block">Upload · {progress}%<progress aria-label="Upload progress" className="mt-3 h-3 w-full accent-fuchsia-600" value={progress} max={100} /></label><button className={button} onClick={() => setProgress(p => p >= 100 ? 0 : Math.min(100, p + 20))}>{progress >= 100 ? 'Restart' : 'Advance'}</button></>)
+  if (slug === 'loading-skeleton') return wrap(<div className="space-y-3 motion-safe:animate-pulse"><div className="h-12 w-12 rounded-full bg-zinc-300 dark:bg-zinc-700" /><div className="h-3 w-3/4 rounded bg-zinc-300 dark:bg-zinc-700" /><div className="h-3 w-full rounded bg-zinc-200 dark:bg-zinc-800" /><span className="sr-only">Loading content</span></div>)
+  if (['empty-state', 'error-state', 'success-state'].includes(slug)) return wrap(<div className="space-y-3 text-center"><span className="text-3xl" aria-hidden="true">{slug === 'success-state' ? '✓' : slug === 'error-state' ? '!' : '○'}</span><h3 className="font-semibold">{open ? 'Ready to continue' : slug === 'empty-state' ? 'No saved items yet' : slug === 'error-state' ? 'Could not load this view' : 'You are all set'}</h3><p className="text-xs text-zinc-500">{slug === 'empty-state' ? 'Save something useful to find it here.' : 'Your work stays on this device.'}</p><button className={button} onClick={() => setOpen(!open)}>{slug === 'error-state' ? 'Try again' : 'Continue'}</button></div>)
+  if (slug === 'data-table') return wrap(<table className="w-full text-left text-xs"><caption className="mb-3 text-left font-semibold">Project activity</caption><thead><tr><th className="py-2">Project</th><th><button onClick={() => setChecked(!checked)}>Builds {checked ? '↓' : '↑'}</button></th></tr></thead><tbody>{(checked ? [['Atlas', 18], ['Orbit', 12], ['Sprout', 6]] : [['Sprout', 6], ['Orbit', 12], ['Atlas', 18]]).map(([name, builds]) => <tr className="border-t" key={name}><td className="py-3">{name}</td><td>{builds}</td></tr>)}</tbody></table>)
+  if (slug === 'list-item') return wrap(<ul>{['Account', 'Notifications', 'Appearance'].map(item => <li key={item}><button className="flex min-h-12 w-full justify-between border-b py-3 text-left" onClick={() => action(`${item} selected`)}>{item}<span>›</span></button></li>)}</ul>)
+  if (slug === 'avatar-group') return wrap(<div className="flex -space-x-3">{['AJ', 'MK', 'SP', '+3'].map((name, index) => <button key={name} aria-label={`Team member ${name}`} className="grid h-12 w-12 place-items-center rounded-full border-2 border-white bg-zinc-200 text-xs font-semibold text-zinc-800 dark:border-zinc-900 dark:bg-zinc-600 dark:text-white" style={{ zIndex: 4 - index }} onClick={() => action(`Selected ${name}`)}>{name}</button>)}</div>)
+  if (slug === 'timeline') return wrap(<ol className="border-l-2 pl-4">{['Order placed', 'Packed with care', 'Out for delivery'].map((item, index) => <li className="relative pb-5" key={item}><span className="absolute -left-[23px] top-1 h-3 w-3 rounded-full bg-zinc-500" /><b className="text-xs">{item}</b><p className="text-xs text-zinc-500">{9 + index}:00 AM</p></li>)}</ol>)
+  if (slug === 'stat-banner') return wrap(<div className="grid grid-cols-3 gap-2">{[['Views', '12.8k'], ['Saves', '842'], ['Projects', '128']].map(([title, number]) => <div className="rounded-lg border p-3 text-center" key={title}><b className="text-lg">{number}</b><p className="text-xs text-zinc-500">{title}</p></div>)}</div>)
+  if (slug === 'accordion' || slug === 'collapsible') return wrap(<div>{['What is included?', 'Can I customize it?', 'Does it work offline?'].slice(0, slug === 'collapsible' ? 1 : 3).map((title, index) => <details className="border-b p-3" key={title}><summary className="min-h-8 cursor-pointer font-medium">{title}</summary><p className="py-3 text-xs leading-relaxed">{['Accessible controls and editable source for your next mobile project.', 'Change the labels, colors and spacing to match your product.', 'The local UI preview works without an external runtime.'][index]}</p></details>)}</div>)
+  if (['image-viewer', 'carousel', 'grid-gallery'].includes(slug)) return wrap(<><div className={slug === 'grid-gallery' ? 'grid grid-cols-2 gap-2' : ''}>{(slug === 'grid-gallery' ? [0, 1, 2, 3] : [active]).map(index => <button key={index} aria-label={`View illustration ${index + 1}`} className="grid min-h-28 w-full place-items-center rounded-xl bg-zinc-200 text-5xl text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200" onClick={() => { setActive((index + 1) % 3); setChecked(!checked) }} style={{ transform: checked && slug === 'image-viewer' ? 'scale(1.08)' : undefined }}>{['△', '◯', '◇', '□'][index]}</button>)}</div>{slug === 'carousel' && <div className="flex justify-center gap-3">{[0, 1, 2].map(index => <button key={index} className={`h-8 w-8 rounded-full border ${active === index ? 'bg-zinc-900 text-white' : ''}`} aria-label={`Slide ${index + 1}`} onClick={() => setActive(index)}>{index + 1}</button>)}</div>}<p className="text-center text-xs text-zinc-500">{slug === 'image-viewer' ? 'Tap to zoom illustration' : `Illustration ${active + 1}`}</p></>)
+  if (slug === 'video-player' || slug === 'audio-player') return wrap(<div className={surface}>{slug === 'video-player' && <div className="mb-3 grid h-28 place-items-center bg-zinc-950 text-3xl text-white">{checked ? 'Ⅱ' : '▷'}</div>}<p className="mb-3 font-semibold">{slug === 'video-player' ? 'Video transport controls' : 'Audio transport controls'}</p><input type="range" aria-label="Playback position" className="w-full accent-fuchsia-600" value={progress} onChange={e => setProgress(Number(e.target.value))} /><div className="mt-3 flex items-center justify-between"><button className={button} onClick={() => setChecked(!checked)}>{checked ? 'Pause' : 'Play'}</button><span className="text-xs">{progress}%</span></div><p className="mt-3 text-xs text-zinc-500">Control-state demo. Attach your media source in the exported component.</p></div>)
+  if (slug === 'swipe-card' || slug === 'drag-handle') return wrap(<div className="space-y-3"><div draggable onDragEnd={() => { setActive((active + 1) % 3); action('Drag completed') }} onPointerDown={e => { start.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId) }} onPointerUp={e => { if (Math.abs(e.clientX - start.current) > 40) { setActive((active + 1) % 3); action('Swipe completed') } }} className={`${surface} cursor-grab touch-pan-y text-center`}><span className="text-2xl">{slug === 'drag-handle' ? '⠿' : ['△', '◯', '◇'][active]}</span><p className="mt-4">{slug === 'drag-handle' ? 'Drag to reorder' : `Idea ${active + 1}`}</p></div><button className={button} onClick={() => setActive((active + 1) % 3)}>Next item</button></div>)
+  if (slug === 'pull-to-refresh') return wrap(<div onPointerDown={e => { start.current = e.clientY }} onPointerUp={e => { if (e.clientY - start.current > 40) action('Feed refreshed') }}><button className={`${button} mb-3`} onClick={() => action('Feed refreshed')}>Refresh feed</button><p className="mb-2 text-xs text-zinc-500">Pull down or press Refresh</p>{['Latest ideas', 'Saved for later', 'From your team'].map(item => <p key={item} className="border-b py-3">{item}</p>)}</div>)
+  if (slug === 'safe-area-view') return wrap(<div className="border-y-[24px] border-zinc-200 p-4 text-center dark:border-zinc-700"><p className="font-medium">Content inside safe area</p><p className="mt-2 text-xs text-zinc-500">System insets stay outside this region.</p></div>)
+  if (slug === 'scroll-view') return wrap(<div className="max-h-48 overflow-y-auto rounded-xl border">{Array.from({ length: 12 }, (_, index) => <p key={index} className="border-b p-3">Scrollable row {index + 1}</p>)}</div>)
+  if (slug === 'split-view') return wrap(<div className="grid grid-cols-[1fr_2fr] overflow-hidden rounded-lg border"><nav className="space-y-2 border-r p-2">{['Inbox', 'Saved', 'Archive'].map((item, index) => <button key={item} className="min-h-11 text-xs" onClick={() => setActive(index)}>{item}</button>)}</nav><div className="p-3"><b>{['Inbox', 'Saved', 'Archive'][active]}</b><p className="mt-3 text-xs text-zinc-500">A responsive master-detail layout.</p></div></div>)
+  if (slug === 'grid-layout') return wrap(<div className="grid grid-cols-2 gap-3">{['Design', 'Develop', 'Review', 'Release'].map(item => <button key={item} className={`${surface} min-h-20`} onClick={() => action(`${item} selected`)}>{item}</button>)}</div>)
+  if (slug === 'spacer') return wrap(<div><div className={surface}>First section</div><div className="flex items-center justify-center border-x border-dashed text-xs text-zinc-500" style={{ height: progress }}>Spacer: {progress}px</div><div className={surface}>Next section</div><input type="range" aria-label="Spacer height" className="mt-3 w-full accent-fuchsia-600" min="8" max="96" value={progress} onChange={e => setProgress(Number(e.target.value))} /></div>)
+  return wrap(<p>{component.description}</p>)
 }

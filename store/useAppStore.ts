@@ -1,5 +1,9 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { z } from 'zod'
+import { browserStorage } from '@/lib/browser-storage'
+
+const persistedSchema = z.object({ favorites: z.array(z.string().min(1).max(120)).max(1000).default([]), recentSearches: z.array(z.string().max(200)).max(5).default([]) })
 import { Framework } from '@/types'
 
 interface AppState {
@@ -31,7 +35,7 @@ export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       favorites: [],
-      addFavorite: (slug) => set((state) => ({ favorites: [...new Set([...state.favorites, slug])] })),
+      addFavorite: (slug) => set((state) => ({ favorites: [...new Set([...state.favorites, z.string().min(1).max(120).parse(slug)])].slice(-1000) })),
       removeFavorite: (slug) => set((state) => ({ favorites: state.favorites.filter(f => f !== slug) })),
       isFavorite: (slug) => get().favorites.includes(slug),
       
@@ -53,6 +57,8 @@ export const useAppStore = create<AppState>()(
       
       recentSearches: [],
       addRecentSearch: (q) => set((state) => {
+        q = q.trim().slice(0, 200)
+        if (!q) return {}
         const filtered = state.recentSearches.filter(s => s !== q)
         return { recentSearches: [q, ...filtered].slice(0, 5) }
       }),
@@ -60,6 +66,10 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'moboui-storage',
+      version: 1,
+      storage: createJSONStorage(() => browserStorage),
+      merge: (persisted, current) => { const parsed = persistedSchema.safeParse(persisted); return { ...current, ...(parsed.success ? parsed.data : {}) } },
+      migrate: (persisted) => { const parsed = persistedSchema.safeParse(persisted); return parsed.success ? parsed.data : persistedSchema.parse({}) },
       partialize: (state) => ({ favorites: state.favorites, recentSearches: state.recentSearches }),
     }
   )

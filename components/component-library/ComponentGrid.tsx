@@ -43,7 +43,7 @@ export function ComponentGrid() {
 
   // Framework filter
   if (activeFramework !== 'all') {
-    filtered = filtered.filter(c => c.frameworks.includes(activeFramework as any))
+    filtered = filtered.filter(c => c.frameworks.some(framework => framework === activeFramework))
   }
 
   // Search query filter

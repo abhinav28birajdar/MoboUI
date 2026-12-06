@@ -1,0 +1,27 @@
+## Choose examples by risk
+
+The most useful example is often the one that reveals a wrong assumption. A card with one short title proves little about a real feed. Try a long title, no image, many tags, an error, and a loading action.
+
+Organize examples around the decisions a caller must make: controlled or internal state, empty content, asynchronous action, and narrow layout. A large grid of decorative variants can hide these questions.
+
+## Keep the example executable
+
+Include imports, dependencies, state, and event handlers. A copied button with an undefined callback forces the reader to reconstruct the missing application. Small complete examples are easier to evaluate than attractive fragments.
+
+Use ordinary platform components where possible. When a package is required, explain which behavior needs it and which execution environments support it. Native module compatibility should be visible before someone opens a web preview.
+
+## Show failure as a first-class state
+
+A form should demonstrate invalid input and recovery. A list should demonstrate no results. A request action should preserve enough context for the user to retry. Avoid presenting a success message just because a timer elapsed.
+
+When a preview cannot execute a feature, report that boundary. A disabled control with a clear reason is more useful than a mock interaction that suggests the real API succeeded.
+
+## Test through the public interface
+
+Prefer tests that click the visible action, enter text, and observe the result. A test that reads an internal state variable may pass while the user cannot reach the button.
+
+Keep component tests focused. Add integration tests where composition changes behavior, such as a modal inside a scroll container or a form inside a navigation flow.
+
+## Evolve examples with the API
+
+When changing a prop, update the example and its explanation in the same change. Treat the gallery as a supported entry point into the component. If the simplest example is difficult to understand, that is useful feedback about the API itself.

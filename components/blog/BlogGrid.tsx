@@ -9,11 +9,11 @@ import { BlogPostCard } from './BlogPostCard'
 export function BlogGrid() {
   const [filter, setFilter] = useState('All')
   
-  const tags = ['All', 'Tutorial', 'Design', 'Architecture', 'React Native', 'Flutter']
+  const tags = ['All', ...new Set(blogPosts.flatMap(post => post.tags))]
 
   const filtered = filter === 'All' 
-    ? blogPosts.slice(1) 
-    : blogPosts.slice(1).filter(p => p.tags.includes(filter))
+    ? blogPosts
+    : blogPosts.filter(p => p.tags.includes(filter))
 
   return (
     <section className="py-12 bg-white dark:bg-zinc-950">

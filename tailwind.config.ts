@@ -5,6 +5,7 @@ const config: Config = {
   content: [
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
+    './data/**/*.{ts,tsx}',
   ],
 
   darkMode: 'class',
@@ -17,6 +18,7 @@ const config: Config = {
       },
 
       colors: {
+        background: 'var(--background)', foreground: 'var(--foreground)', card: 'var(--card)', muted: 'var(--muted)', ring: 'var(--ring)',
         accent: {
           DEFAULT: 'var(--color-accent)',
           hover: 'var(--color-accent-hover)',

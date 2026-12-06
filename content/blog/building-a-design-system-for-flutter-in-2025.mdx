@@ -1,0 +1,23 @@
+## Start with recurring decisions
+
+A design system earns its place when it makes the next screen easier to build. Start by collecting the repeated choices in two or three real screens: text hierarchy, spacing, surface colors, corner shapes, and what a primary action looks like. Avoid creating a token for every value before you know which decisions need to travel together.
+
+Group tokens by purpose. A surface color describes where content sits; a text color describes its relationship to that surface. Names such as surfaceRaised and textMuted keep those relationships visible when a palette changes. A token named gray400 makes each caller decide what that gray means.
+
+## Keep components small enough to explain
+
+Build a button around its label, action, disabled state, and busy state. Keep payment logic, navigation destinations, and network calls in the feature that uses it. That boundary lets the same visual component support a checkout flow and a settings screen without collecting unrelated flags.
+
+Prefer a small, coherent set of variants over dozens of style overrides. When a new request arrives, ask whether it is a reusable design decision or a one-screen composition. A local layout is often the better home for a one-off arrangement.
+
+## Make states part of the review
+
+A component example should include empty content, long text, disabled interaction, and a failing action. Test with increased text size and a narrow viewport before adding decoration. A two-line button label may reveal a layout assumption that no color palette can fix.
+
+Write down the behavior as well as the appearance: whether focus moves when a dialog opens, whether a pending action can be repeated, and which state is announced after it finishes. These decisions prevent teams from recreating slightly different interactions.
+
+## Grow through real usage
+
+Adopt the tokens in one feature, record the changes required, and improve the component API before migrating the whole app. Keep screenshots and interaction tests alongside examples. Review a token change against several screens, not only the component that motivated it.
+
+MOBOUI’s theme exports are starting points. Treat them as a draft of your product’s design decisions, then validate them in your application and on the devices your audience uses.

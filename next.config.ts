@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  distDir: process.env.NEXT_DIST_DIR || '.next',
+  experimental: { cpus: 2 },
+  output: 'standalone',
 
   images: {
     formats: ["image/webp", "image/avif"],
@@ -40,11 +40,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/playground",
+        source: "/playground/:path*",
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-src 'self' https://snack.expo.dev https://dartpad.dev;",
+            value: `frame-src 'self' https://snack.expo.dev https://snack-runtime.eascdn.net https://dartpad.dev ${new URL(process.env.NEXT_PUBLIC_PLAYGROUND_PREVIEW_ORIGIN || 'http://localhost:4001').origin}; object-src 'none'; base-uri 'self';`,
           },
         ],
       },

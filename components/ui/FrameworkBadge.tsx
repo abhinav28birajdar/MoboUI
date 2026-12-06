@@ -7,7 +7,7 @@ export function FrameworkBadge({ framework, className, showLabel = true }: { fra
     flutter: { color: 'bg-sky-500', label: 'Flutter' },
     'react-native': { color: 'bg-cyan-500', label: 'React Native' },
     expo: { color: 'bg-zinc-900 dark:bg-zinc-100', label: 'Expo' },
-    web: { color: 'bg-amber-500', label: 'Web' }
+    web: { color: 'bg-zinc-500', label: 'Web' }
   }
 
   const item = config[framework] || { color: 'bg-zinc-500', label: framework }

@@ -83,7 +83,7 @@ export function CommunityTeaser() {
               <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
                 <div className="flex items-center gap-6">
                   <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+                    <Star className="w-4 h-4 text-zinc-500 fill-zinc-500" />
                     <span className="text-sm font-bold text-zinc-900 dark:text-white">1.2k Stars</span>
                   </div>
                   <div className="flex items-center gap-2">

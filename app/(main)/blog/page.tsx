@@ -1,34 +1,7 @@
-import React from 'react'
-import { blogPosts } from '@/data/blog-posts'
-import { BlogPostCard } from '@/components/blog/BlogPostCard'
+﻿import type { Metadata } from 'next'
+import Link from 'next/link'
 import { BlogGrid } from '@/components/blog/BlogGrid'
-import { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Blog — MOBOUI',
-  description: 'Latest insights for mobile developers.',
-}
-
+export const metadata: Metadata = { title: 'Blog — MOBOUI', description: 'Practical notes on mobile interfaces, accessibility, state, theming, and preview workflows.', alternates: { types: { 'application/rss+xml': '/rss.xml' } } }
 export default function BlogPage() {
-  const featuredPost = blogPosts[0]
-
-  return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-zinc-950">
-      <div className="py-24 border-b border-zinc-200 dark:border-zinc-900">
-        <div className="mx-auto max-w-7xl px-6">
-          <h1 className="text-5xl md:text-6xl font-black text-zinc-900 dark:text-white mb-6 tracking-tight">Blog</h1>
-          <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">Latest insights for mobile developers. Tutorials, design systems, and updates from the MOBOUI team.</p>
-        </div>
-      </div>
-
-      <div className="py-12 bg-white dark:bg-zinc-950">
-        <div className="mx-auto max-w-7xl px-6">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">Featured Article</h2>
-          <BlogPostCard post={featuredPost} featured={true} />
-        </div>
-      </div>
-
-      <BlogGrid />
-    </div>
-  )
+  return <><header className="mx-auto max-w-7xl px-4 pb-6 pt-16 sm:px-6 sm:pt-24"><p className="mb-4 text-sm uppercase tracking-widest text-zinc-500">Product notes</p><h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Build with intention.</h1><p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-500">Practical ideas for the small decisions that shape a better mobile app.</p><Link href="/rss.xml" className="mt-5 inline-block text-sm underline underline-offset-4">Subscribe with RSS</Link></header><BlogGrid /></>
 }

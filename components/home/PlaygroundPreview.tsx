@@ -126,10 +126,10 @@ export function PlaygroundPreview() {
 
                     {/* Code Snippet Highlight */}
                     <div className="p-3 rounded-xl border border-zinc-800 bg-black/60 font-mono text-[10px] text-zinc-400">
-                      <p className="text-purple-400">// Instant Hot Reload</p>
+                      <p className="text-zinc-400">{'// Interactive preview'}</p>
                       <p className="text-zinc-300">state = {'{'}</p>
                       <p className="pl-3 text-sky-300">counter: {counter},</p>
-                      <p className="pl-3 text-amber-300">active: {toggleState ? 'true' : 'false'}</p>
+                      <p className="pl-3 text-zinc-300">active: {toggleState ? 'true' : 'false'}</p>
                       <p className="text-zinc-300">{'}'}</p>
                     </div>
                   </div>

@@ -1,0 +1,23 @@
+## Name the reason for movement
+
+An animation should answer a question: where did this panel come from, which item changed, or did the button respond? If its only purpose is to make the screen busy, try removing it and compare the task.
+
+Choose a single transition for a state change before combining scale, rotation, blur, and position. Consistency makes motion easier to understand. A saved item should not use a completely different visual language from a selected filter.
+
+## Start with managed transitions
+
+Flutter’s implicit animation widgets can animate changed properties without requiring you to own a controller. The [implicit animations guide](https://docs.flutter.dev/ui/animations/implicit-animations) describes this model. It is a useful starting point for simple visual transitions.
+
+Reach for more explicit control when the interaction needs sequencing, interruption, or progress tied to a gesture. That extra control also creates more lifecycle responsibility: a transition should stop cleanly when the screen is removed.
+
+## Preserve meaning without movement
+
+Reduced motion should retain state and feedback. Replace a large sliding transition with a direct state change or restrained fade, rather than removing the confirmation entirely. A loading indicator still needs a text explanation when animation is disabled.
+
+Check repeated and interrupted input. Tap a toggle several times, navigate away mid-transition, and reverse a gesture. The final visual state should match the application state instead of whichever animation finished last.
+
+## Measure the actual scene
+
+Animation smoothness depends on what else the application is doing. Profile the screen with realistic images, list lengths, and device conditions. Flutter’s [performance guidance](https://docs.flutter.dev/perf/best-practices) discusses expensive layout and painting operations that can affect this work.
+
+Do not assume a smooth browser demonstration guarantees the same result on a native device. Use the preview to tune the interaction, then measure the implementation in the environment where it will ship.

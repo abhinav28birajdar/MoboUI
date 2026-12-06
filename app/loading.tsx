@@ -1,0 +1,3 @@
+export default function Loading() {
+  return <div role="status" aria-label="Loading page" className="mx-auto min-h-[60vh] max-w-7xl px-6 py-20"><div className="mb-5 h-5 w-28 animate-pulse rounded bg-zinc-200 motion-reduce:animate-none dark:bg-zinc-800" /><div className="mb-10 h-12 w-3/4 max-w-lg animate-pulse rounded bg-zinc-200 motion-reduce:animate-none dark:bg-zinc-800" /><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{[0,1,2,3,4,5].map(index => <div key={index} className="h-56 animate-pulse rounded-2xl border bg-zinc-100 motion-reduce:animate-none dark:bg-zinc-900" />)}</div><span className="sr-only">Loading MOBOUI content…</span></div>
+}

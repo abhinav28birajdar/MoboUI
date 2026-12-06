@@ -1,0 +1,19 @@
+{
+  "name": "moboui-react-native-web-worker",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@react-navigation/bottom-tabs": "7.22.0",
+    "@react-navigation/native": "7.5.2",
+    "@vitejs/plugin-react": "5.2.0",
+    "esbuild": "0.25.12",
+    "lucide-react-native": "1.79.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-screens": "4.30.1",
+    "react-native-svg": "15.16.1",
+    "react-native-web": "0.21.2",
+    "vite": "7.3.8"
+  }
+}

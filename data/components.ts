@@ -1,6 +1,7 @@
 import { ComponentDefinition } from '@/types'
+import { enrichComponent } from './component-code'
 
-export const components: ComponentDefinition[] = [
+const originalComponents: ComponentDefinition[] = [
   {
     slug: 'primary-button',
     name: 'PrimaryButton',
@@ -4403,3 +4404,5 @@ const styles = StyleSheet.create({
     relatedSlugs: []
   },
 ]
+
+export const components: ComponentDefinition[] = originalComponents.map(enrichComponent)

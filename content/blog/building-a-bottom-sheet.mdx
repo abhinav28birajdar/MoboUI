@@ -1,0 +1,27 @@
+## Choose what belongs in the sheet
+
+A bottom sheet works well for a short, contextual task: selecting a filter, choosing an action, or reviewing a few details. A long workflow with several independent destinations often needs a full screen.
+
+Write down how the user opens the sheet, how they complete the task, and how they abandon it. Decide whether edits apply immediately or require an explicit confirmation. This choice affects every dismissal path.
+
+## Make dismissal consistent
+
+Support the interaction appropriate to the platform: a visible close control, system back behavior, a backdrop action where safe, and an optional drag gesture. Do not rely on a drag gesture as the only way out.
+
+If dismissal would discard work, handle it consistently across the close button, back action, and gesture. A destructive surprise on one path is still a bug even if another path shows a confirmation.
+
+## Resolve scroll and keyboard conflicts
+
+A sheet that contains a scrolling list must distinguish a scroll from a dismissal gesture. Test at the top and bottom of the list and with a fast swipe. Keep the close control and essential action reachable.
+
+When an input opens the keyboard, make sure its label, content, validation message, and confirmation remain available. Test a small device and a large text size together; this is often where a fixed-height layout fails.
+
+## Preserve focus context
+
+On opening, expose the sheet’s name and useful controls. Keep keyboard focus within a modal sheet while it is open, and restore context when it closes. Background content should not remain accidentally interactive.
+
+Read the sheet with the platform’s screen reader. An icon-only handle may look obvious to a sighted user but convey little to someone navigating by labels.
+
+## Verify the contract
+
+A useful test sequence is open, edit, scroll, show keyboard, dismiss, and reopen. Repeat it through each supported dismissal path. Confirm that state persists or resets exactly as the interface promised.

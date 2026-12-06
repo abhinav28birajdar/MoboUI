@@ -86,7 +86,7 @@ const technologies: TechItem[] = [
     desc: 'Persistent Client State',
     category: 'State Management',
     icon: (
-      <svg className="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg className="w-6 h-6 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z" />
         <path d="M4.5 10a2.5 2.5 0 0 1 5 0" />
         <path d="M14.5 10a2.5 2.5 0 0 1 5 0" />

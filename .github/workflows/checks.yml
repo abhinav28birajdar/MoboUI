@@ -1,0 +1,24 @@
+name: Application checks
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm ci --prefix server
+      - run: npm ci --prefix server/runtimes/react-native --legacy-peer-deps --ignore-scripts
+      - run: npm rebuild --prefix server/runtimes/react-native esbuild
+      - run: npm run type-check
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:server
+      - run: npm run build
+      - run: npx playwright install --with-deps chrome
+      - run: npm run test:e2e -- tests/e2e/runtime.spec.ts tests/e2e/vite.spec.ts

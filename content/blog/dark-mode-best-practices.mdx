@@ -1,0 +1,27 @@
+## Begin with surfaces and text
+
+Dark mode is easier to maintain when colors describe relationships. Define a page surface, a raised surface, primary text, secondary text, borders, and action colors. Then pair each text token with the surfaces where it is expected to appear.
+
+Avoid assuming that one muted text color works everywhere. A label that is readable on the page may become hard to see inside a raised card. Check actual foreground and background pairs, including disabled and selected states.
+
+## Give emphasis a budget
+
+If every card glows, every icon is accented, and every heading is bright, the interface loses hierarchy. Reserve the strongest accent for the main action and meaningful selected states. Use typography, spacing, and neutral surface changes for the rest.
+
+Review a screen in grayscale. You should still be able to identify the title, supporting text, and primary action. Color can reinforce this hierarchy, but should not carry it alone.
+
+## Test content that breaks the ideal layout
+
+Use a long account name, a multiline error, a large amount, and an empty image. Try the largest supported text setting. Dark mode often exposes weak borders and low-contrast secondary labels that were less obvious against a light background.
+
+Focus states need their own review. A keyboard user should be able to see where they are on both themes, including in menus, dialogs, and code panels.
+
+## Export decisions, then verify them
+
+A theme generator can keep token names and numeric values consistent across frameworks. It cannot decide whether your application’s content and interaction hierarchy are effective. Inspect exported code, apply it to representative screens, and review screenshots from the actual target platforms.
+
+Keep a small theme test gallery with text, fields, dialogs, navigation, feedback, and charts. Use it when changing tokens so a local improvement does not quietly weaken another part of the app.
+
+## Keep user choice predictable
+
+Offer light, dark, and system options where the application supports them. Persist an explicit choice and avoid overwriting it during unrelated interactions. For a web app, check the first paint as well as the state after hydration.

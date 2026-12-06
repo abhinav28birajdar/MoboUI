@@ -1,0 +1,29 @@
+## Give each navigation pattern one job
+
+Tabs represent a small number of primary destinations. A stack represents progress into details. A modal interrupts the current context for a focused task. Problems begin when one visual pattern secretly behaves like another.
+
+Keep destination labels concrete. “Library” communicates more than an unexplained icon, and a selected state should remain understandable without relying only on color.
+
+## Define what back means
+
+From a detail page, back should usually return to the list context that opened it. Preserve useful state such as scroll position and filters where the platform and product design allow it.
+
+A deep link may open the detail page without that previous context. Define a sensible fallback destination instead of assuming that browser history always contains the right screen.
+
+## Preserve work across destinations
+
+Switching a tab should not unexpectedly erase an unsaved draft. Decide whether each destination keeps its own navigation history, and test switching between tabs after drilling into a detail screen.
+
+When leaving requires confirmation, use the same rule across visible back controls, system back, and gestures. Users should not have to learn which exit happens to preserve their work.
+
+## Make location shareable when useful
+
+A URL or app link can represent the selected item and stable filters. Avoid putting secrets or private data into a shared link. Ephemeral UI details, such as a hover state, rarely belong in it.
+
+Validate parameters and provide a useful empty or not-found state. A malformed link should not leave the user in a broken interface.
+
+## Test journeys in both directions
+
+Run the path from entry to completion, then back through each step. Refresh a detail page, open it in a new tab, and try an invalid item identifier. These checks expose assumptions that a click-through prototype often hides.
+
+Use MOBOUI’s template flows to explore navigation structure, then verify native back and gesture behavior in your actual application.

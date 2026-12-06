@@ -123,3 +123,12 @@ temp-replace-icons.js
 !next.config.ts
 !database/master.sql
 !supabase/schema.sql
+/public/monaco/
+/.cache-audit.json
+/playwright-report/
+/.playground-qa.png
+/server/.runtime/
+/server/.artifacts/
+**/__pycache__/
+/.next-verify/
+/.next-verify-final/

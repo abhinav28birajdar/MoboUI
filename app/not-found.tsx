@@ -14,7 +14,7 @@ export default function NotFound() {
         Page Not Found
       </h1>
       <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mb-8 max-w-md leading-relaxed">
-        The component, route, or documentation you are looking for does not exist or has been relocated.
+        The component or page you are looking for does not exist or has been relocated.
       </p>
       <div className="flex items-center gap-3">
         <Link href="/">

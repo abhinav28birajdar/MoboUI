@@ -1,0 +1,23 @@
+## Compare the work your team will actually do
+
+A framework comparison is useful when it names a concrete requirement: a payment SDK, a background task, a camera workflow, or an existing native application. A generic counter is helpful for learning syntax, but it will not reveal the risk in your product’s most demanding integration.
+
+Write down three representative tasks. For each, record the package you expect to use, supported platforms, required native configuration, and how you will test it. Build a small proof of concept before committing to a full product architecture.
+
+## Separate React Native from Expo Go
+
+Expo is a framework and toolchain used with React Native. Expo Go is one runtime with a fixed collection of native capabilities. An Expo development build is your own app with development tooling included, which allows your project’s native dependencies to be part of that app. The official [development-build guide](https://docs.expo.dev/develop/development-builds/introduction/) explains that distinction.
+
+A package failing in a browser preview or Expo Go does not, by itself, prove that it cannot be used in an Expo project. Check the package’s native configuration and the execution environment it requires.
+
+## Evaluate Flutter at the same level
+
+Compare the experience of implementing your real interface and integration, rather than assuming that similar screenshots imply identical behavior. Pay attention to text input, accessibility semantics, keyboard handling, navigation restoration, and the native SDKs your application depends on.
+
+Include maintenance work in the experiment. Have a second developer change a component and update a dependency. A workflow that is fast for its original author may be harder for the team that will maintain it.
+
+## Know what a browser preview proves
+
+A working web preview is evidence that the supported web code compiles and responds to interaction. It does not prove native module compatibility, native performance, or platform-specific behavior. Test those requirements on the intended platform.
+
+Use MOBOUI to explore interface structure and state quickly. Keep a separate native validation step for permissions, device integrations, release builds, and assistive technologies.

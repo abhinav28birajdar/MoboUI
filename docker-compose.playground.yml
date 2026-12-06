@@ -1,0 +1,53 @@
+services:
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - '127.0.0.1:4000:4000'
+      - '127.0.0.1:4001:4001'
+    environment:
+      BIND_HOST: 0.0.0.0
+      RUNNING_IN_DOCKER: '1'
+      WEBSITE_ORIGIN: ${WEBSITE_ORIGIN:-http://localhost:3000}
+      PREVIEW_ORIGIN: ${PREVIEW_ORIGIN:-http://localhost:4001}
+      PLAYGROUND_ACCESS_TOKEN: ${PLAYGROUND_ACCESS_TOKEN:-}
+      ANDROID_RUNTIME_IMAGE: ${ANDROID_RUNTIME_IMAGE:-}
+      ANDROID_BUILD_IMAGE: ${ANDROID_BUILD_IMAGE:-}
+      ANDROID_KVM_GROUP: ${ANDROID_KVM_GROUP:-0}
+      OUTPUT_ROOT: /artifacts
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - artifacts:/artifacts
+    init: true
+    restart: unless-stopped
+  react-native-worker:
+    profiles: [workers]
+    image: moboui-rn-worker:local
+    build:
+      context: ./server
+      dockerfile: runtimes/react-native/Dockerfile
+  flutter-worker:
+    profiles: [workers]
+    image: moboui-flutter-worker:local
+    build:
+      context: ./server
+      dockerfile: runtimes/flutter/Dockerfile
+  android-runtime:
+    profiles: [android-image]
+    image: moboui-android-runtime:local
+    platform: linux/amd64
+    build:
+      context: ./server/runtimes/android
+      args:
+        ACCEPT_ANDROID_SDK_LICENSES: ${ACCEPT_ANDROID_SDK_LICENSES:-}
+  android-builder:
+    profiles: [android-image]
+    image: moboui-android-gradle:local
+    platform: linux/amd64
+    build:
+      context: ./server/runtimes/android-build
+      args:
+        ACCEPT_ANDROID_SDK_LICENSES: ${ACCEPT_ANDROID_SDK_LICENSES:-}
+volumes:
+  artifacts:

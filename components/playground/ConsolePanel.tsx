@@ -44,7 +44,7 @@ export function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
               key={i} 
               className={`px-2 py-1 rounded-md flex items-start gap-2 ${
                 log.type === 'error' ? 'text-red-400 bg-red-950/20' : 
-                log.type === 'warn' ? 'text-amber-400 bg-amber-950/20' : 
+                log.type === 'warn' ? 'text-zinc-400 bg-zinc-950/20' :
                 log.type === 'system' ? 'text-sky-400' : 'text-zinc-300'
               }`}
             >

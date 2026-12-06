@@ -2,11 +2,12 @@
 
 import React, { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
+import { useLocalData } from '@/lib/local-data'
 import { Sun, Moon } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const { theme, setTheme, resolvedTheme } = useTheme()
+  const { setTheme, resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   return (
     <button
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      onClick={() => { const next = isDark ? 'light' : 'dark'; useLocalData.getState().updateSettings({ theme: next }); setTheme(next) }}
       className={`relative h-9 w-9 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex items-center justify-center shadow-subtle-sm ${className || ''}`}
       aria-label="Toggle theme"
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -47,7 +48,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             exit={{ opacity: 0, rotate: -45, scale: 0.7 }}
             transition={{ duration: 0.2, ease: 'easeInOut' }}
           >
-            <Sun className="h-4 w-4 text-amber-500" />
+            <Sun className="h-4 w-4 text-zinc-700" />
           </motion.div>
         )}
       </AnimatePresence>
