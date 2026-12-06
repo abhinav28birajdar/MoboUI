@@ -70,6 +70,12 @@ Gradle 8.10.2, Java 17, SDK 35, and the dependencies seeded by the starters.
 
 ## Verify
 
+On the Linux Docker host, with the API and both images configured, run
+`node scripts/android-host-smoke.mjs` with `PLAYGROUND_ACCESS_TOKEN` in the process
+environment. This builds and installs the three committed starters, reads the
+actual Android UI hierarchy, sends a tap through the session API, checks the
+counter update, downloads PNG and APK bytes, and checks container cleanup.
+
 1. Check `/health` for native configuration and open a device session. Confirm
    Android reaches **Ready** and the UI reports elapsed boot time.
 2. Open the Java starter and select **Build and run**. Press **Add one** inside

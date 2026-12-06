@@ -22,3 +22,10 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chrome
       - run: npm run test:e2e -- tests/e2e/runtime.spec.ts tests/e2e/vite.spec.ts
+      - name: Test the built website
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3001 &
+          site_pid=$!
+          trap 'kill "$site_pid" 2>/dev/null || true' EXIT
+          curl --silent --show-error --fail --retry 30 --retry-all-errors --retry-delay 1 http://127.0.0.1:3001/api/health
+          npm run test:e2e -- tests/e2e/site.spec.ts
