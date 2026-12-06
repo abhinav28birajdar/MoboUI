@@ -52,6 +52,15 @@ available if Monaco cannot load.
 
 ## Run isolated Flutter and React Native Web builds
 
+For the Expo-hosted web player, open the site on `http://localhost:<port>`.
+Expo's runtime accepts the localhost hostname for development. On a public
+domain, use a separately hosted Snack web player configured to allow your
+website origin. Set `NEXT_PUBLIC_EXPO_WEB_PLAYER_URL` before building the
+website, for example `https://expo-preview.example.net/v2/%%SDK_VERSION%%`.
+Serve the player on an isolated HTTPS origin and follow the [upstream Snack
+runtime setup](https://github.com/expo/snack/tree/main/runtime). The Expo Go
+connection does not depend on the browser player origin.
+
 Start Docker Engine using Linux containers. Worker image builds download the SDK
 and pinned dependencies; subsequent user builds disable network access.
 

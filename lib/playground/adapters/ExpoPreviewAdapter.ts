@@ -1,6 +1,7 @@
 import type { Snack, SnackDependencies, SnackFile, SnackFiles, SnackState } from 'snack-sdk'
 import type { FeatureSupport, PreviewFeature, ProjectFiles } from '../types'
 import { BasePreviewAdapter, isRuntimeMessage, validateProjectFiles } from './BasePreviewAdapter'
+import { expoWebPlayerUrl } from '../expo-web-player'
 
 /** An ordinary React wrapper runs inside Snack and confirms the user tree mounted. */
 export function createExpoRuntimeFiles(files: ProjectFiles, sessionId: string, revision: number, parentOrigin: string): SnackFiles {
@@ -109,7 +110,7 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
     this.webPreviewRef.current = frame?.contentWindow ?? null
   }
 
-  private async ensureSnack() {
+  private async ensureSnack(webPlayerURL: string | undefined) {
     if (this.snack) return
     if (this.creatingSnack) return this.creatingSnack
     this.creatingSnack = (async () => {
@@ -118,7 +119,8 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
       this.snack = new SnackConstructor({
         name: 'MoboUI Playground',
         description: 'A live mobile component preview',
-        webPreviewRef: this.webPreviewRef,
+        ...(webPlayerURL ? { webPlayerURL, webPreviewRef: this.webPreviewRef } :
+          this.canUseHostedPlayer() ? { webPreviewRef: this.webPreviewRef } : {}),
         codeChangesDelay: -1,
         files: {},
         disabled: true,
@@ -130,6 +132,10 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
       })
     })().finally(() => { this.creatingSnack = undefined })
     return this.creatingSnack
+  }
+
+  private canUseHostedPlayer() {
+    return window.location.origin.startsWith('http://localhost:')
   }
 
   private onSnackState(state: SnackState) {
@@ -178,9 +184,13 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
     this.emit({ status: 'compiling', error: undefined, revision: this.snapshot.revision + 1 })
     try {
       validateProjectFiles(this.files)
+      const player = expoWebPlayerUrl()
+      if (player && new URL(player).origin === window.location.origin) {
+        throw new Error('Configure the Expo web player on a separate HTTPS origin.')
+      }
       const runtimeFiles = createExpoRuntimeFiles(this.files, this.sessionId, this.snapshot.revision, window.location.origin)
       const dependencies = getExpoDependencies(this.files)
-      await this.ensureSnack()
+      await this.ensureSnack(player)
       if (this.disposed || operation !== this.operation || !this.snack) return
       const fileUpdates: Record<string, SnackFile | null> = { ...runtimeFiles }
       for (const path of Object.keys(this.snack.getState().files)) {
@@ -195,6 +205,10 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
       this.snack.setDisabled(false)
       this.snack.setOnline(true)
       this.snack.sendCodeChanges()
+      if (!player && !this.canUseHostedPlayer()) {
+        this.fail(new Error('The hosted Snack web preview requires an http://localhost origin. Open the project in Snack, scan the Expo Go connection code, or configure an Expo web player for this domain.'))
+        return
+      }
       const state = this.snack.getState()
       this.emit({ url: state.webPreviewURL, ...(this.runtimeFailed ? {} : { status: 'starting' }) })
       this.log('system', `Sent revision ${this.snapshot.revision} to the Expo web runtime.`)

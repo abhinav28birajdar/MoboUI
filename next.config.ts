@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import { expoWebPlayerUrl } from "./lib/playground/expo-web-player";
+
+const expoPlayer = expoWebPlayerUrl()
+const expoPlayerSource = expoPlayer ? ` ${new URL(expoPlayer).origin}` : ''
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -44,7 +48,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: `frame-src 'self' https://snack.expo.dev https://snack-runtime.eascdn.net https://dartpad.dev ${new URL(process.env.NEXT_PUBLIC_PLAYGROUND_PREVIEW_ORIGIN || 'http://localhost:4001').origin}; object-src 'none'; base-uri 'self';`,
+            value: `frame-src 'self' https://snack.expo.dev https://snack-runtime.eascdn.net${expoPlayerSource} https://dartpad.dev ${new URL(process.env.NEXT_PUBLIC_PLAYGROUND_PREVIEW_ORIGIN || 'http://localhost:4001').origin}; object-src 'none'; base-uri 'self';`,
           },
         ],
       },
