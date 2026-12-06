@@ -124,6 +124,7 @@ temp-replace-icons.js
 !database/master.sql
 !supabase/schema.sql
 /public/monaco/
+/public/browser-preview/
 /.cache-audit.json
 /playwright-report/
 /.playground-qa.png

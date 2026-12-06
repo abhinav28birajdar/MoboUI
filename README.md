@@ -15,7 +15,7 @@ Open the URL printed by Next.js, then `/playground`. Projects, favorites and set
 
 ## Real execution
 
-- **Expo:** official Snack SDK, browser execution and a device connection QR code. Expo's hosted web player supports local development on `http://localhost:<port>`. Public domains can configure a separately hosted Snack web player.
+- **Expo:** public domains run React and React Native Web project files in a bundled browser preview. No player URL is required. Expo Go connects through Snack. Projects needing additional packages can use a configured Expo web player or a compatible Expo Go device.
 - **React Native Web:** isolated Vite worker with React Fast Refresh. Compatible source edits preserve React state. Native-only APIs require native infrastructure.
 - **Flutter Web:** isolated Flutter SDK compilation, actual rendered widgets and runtime errors. Edits rebuild the app and reset state; this is not native Hot Reload.
 - **Android:** opt-in Linux/KVM runtime with disposable Android 15 devices, APK upload and install, touch input, screenshots and app Logcat. The Java, Kotlin and Compose editors use an optional offline Gradle worker. The separately configured upstream WebRTC gateway remains available in the playground hub.

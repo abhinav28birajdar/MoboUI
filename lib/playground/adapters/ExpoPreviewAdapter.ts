@@ -97,7 +97,7 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
     validateProjectFiles(files)
     this.files = { ...files }
     this.emit({ status: 'idle', error: undefined })
-    this.log('system', 'Expo preview runs React Native Web through the official Snack SDK. Expo hosted services and an internet connection are required.')
+    this.log('system', 'Run previews your project in the browser. Expo Go connects through Snack.')
   }
 
   async updateFiles(files: ProjectFiles) {
@@ -206,7 +206,15 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
       this.snack.setOnline(true)
       this.snack.sendCodeChanges()
       if (!player && !this.canUseHostedPlayer()) {
-        this.fail(new Error('The hosted Snack web preview requires an http://localhost origin. Open the project in Snack, scan the Expo Go connection code, or configure an Expo web player for this domain.'))
+        const origin = window.location.origin
+        const url = origin + '/browser-preview/runtime.js'
+        const payload = JSON.stringify({ files: this.files, origin, sessionId: this.sessionId, revision: this.snapshot.revision }).replace(/</g, '\\u003c')
+        const srcDoc = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${origin}/browser-preview/runtime.js 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'"><style>html,body,#root{margin:0;height:100%}#root{display:flex;flex-direction:column}</style><div id="root"></div><script type="application/json" id="project">${payload}</script><script src="${url}"></script>`
+        this.emit({ status: 'starting', url, srcDoc })
+        this.log('system', 'Running the editor files in the built-in React Native Web preview.')
+        this.runtimeTimer = setTimeout(() => {
+          if (this.active && this.snapshot.status === 'starting') this.fail(new Error('The built-in preview did not start. Check that the browser runtime asset is deployed.'))
+        }, 20000)
         return
       }
       const state = this.snack.getState()
@@ -224,6 +232,7 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
 
   async reload() {
     await this.run()
+    if (this.snapshot.srcDoc) return
     if (!this.active || this.disposed || this.snapshot.status === 'failed') return
     this.emit({ status: 'reloading' })
     this.snack?.reloadConnectedClients()
@@ -233,7 +242,7 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
 
   private onRuntimeMessage = (event: MessageEvent) => {
     if (this.disposed || !this.active ||
-      !isRuntimeMessage(event, this.frame, this.snapshot.url, this.sessionId, this.snapshot.revision)) return
+      !isRuntimeMessage(event, this.frame, this.snapshot.url, this.sessionId, this.snapshot.revision, Boolean(this.snapshot.srcDoc))) return
     if (event.data.type === 'ready' && !this.runtimeFailed) {
       this.clearRuntimeTimer()
       this.emit({ status: 'running', error: undefined })
@@ -267,7 +276,7 @@ export class ExpoPreviewAdapter extends BasePreviewAdapter {
     this.unsubscribeState = undefined
     this.unsubscribeLogs = undefined
     this.snack = undefined
-    this.emit({ status: 'stopped', url: undefined, error: undefined })
+    this.emit({ status: 'stopped', url: undefined, srcDoc: undefined, error: undefined })
   }
 
   async dispose() {

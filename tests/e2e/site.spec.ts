@@ -50,16 +50,25 @@ test('native project editors expose the starter and build requirements', async (
   await expect(page.getByRole('heading', { name: 'Android device profiles' })).toBeVisible()
 })
 
-test('Expo reports the hosted player origin restriction on 127.0.0.1', async ({ page, baseURL }) => {
+test('Expo runs editor files on a non-Snack origin', async ({ page, baseURL }) => {
   const local = new URL('/playground/expo?example=counter', baseURL)
   test.skip(!['localhost', '127.0.0.1'].includes(local.hostname) || Boolean(process.env.NEXT_PUBLIC_EXPO_WEB_PLAYER_URL),
     'Requires a local site with the default Expo web player.')
   local.hostname = '127.0.0.1'
   await page.goto(local.href)
   await page.getByRole('button', { name: 'Run', exact: true }).click()
-  const preview = page.getByTestId('preview-panel')
-  await expect(preview.getByText('The hosted Snack web preview requires an http://localhost origin.', { exact: false })).toBeVisible()
-  await expect(preview.getByText('Open on your device', { exact: true })).toBeVisible()
+  const app = page.frameLocator('iframe[title="Live application preview"]')
+  await expect(app.getByText('Count: 0', { exact: true })).toBeVisible()
+  await app.getByRole('button', { name: 'Increment', exact: true }).click()
+  await expect(app.getByText('Count: 1', { exact: true })).toBeVisible()
+  await expect(page.getByTestId('preview-status')).toHaveText('running')
+  await page.getByTestId('code-editor').locator('.view-lines').click()
+  await page.keyboard.press('ControlOrMeta+a')
+  await page.keyboard.insertText("import {Text} from 'react-native'; export default function App(){return <Text>Live source edit</Text>}")
+  await expect(app.getByText('Live source edit', { exact: true })).toBeVisible()
+  await page.getByLabel('STARTER EXAMPLE', { exact: true }).selectOption('runtime-error')
+  await app.getByRole('button', { name: 'Trigger runtime error' }).click()
+  await expect(page.getByTestId('preview-status')).toHaveText('failed')
 })
 
 test('Expo executes the actual counter and reports a user-triggered runtime error', async ({ page }) => {

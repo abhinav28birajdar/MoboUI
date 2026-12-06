@@ -18,6 +18,7 @@ export interface PreviewLog {
 }
 
 export interface PreviewSnapshot {
+  srcDoc?: string
   status: PreviewStatus
   url?: string
   deviceUrl?: string

@@ -53,9 +53,12 @@ available if Monaco cannot load.
 ## Run isolated Flutter and React Native Web builds
 
 For the Expo-hosted web player, open the site on `http://localhost:<port>`.
-Expo's runtime accepts the localhost hostname for development. On a public
-domain, use a separately hosted Snack web player configured to allow your
-website origin. Set `NEXT_PUBLIC_EXPO_WEB_PLAYER_URL` before building the
+Expo's runtime accepts the localhost hostname for development. On other origins
+the default player compiles the current JavaScript, TypeScript and JSX files
+inside a sandboxed iframe using the bundled React and React Native Web packages.
+Each run remounts the project. The frame blocks external network requests.
+For additional packages, use Expo Go or configure a separate Snack web player
+that allows your website origin. Set `NEXT_PUBLIC_EXPO_WEB_PLAYER_URL` before building the
 website, for example `https://expo-preview.example.net/v2/%%SDK_VERSION%%`.
 Serve the player on an isolated HTTPS origin and follow the [upstream Snack
 runtime setup](https://github.com/expo/snack/tree/main/runtime). The Expo Go

@@ -44,12 +44,13 @@ export function isRuntimeMessage(
   url: string | undefined,
   sessionId: string | undefined,
   revision: number,
+  opaque = false,
 ): event is MessageEvent<RuntimeMessage> {
   if (!frame?.contentWindow || event.source !== frame.contentWindow || !url || !sessionId) return false
   let origin: string
   try { origin = new URL(url).origin } catch { return false }
   const data = event.data as Partial<RuntimeMessage> | null
-  return event.origin === origin && !!data && typeof data === 'object' &&
+  return event.origin === (opaque ? 'null' : origin) && !!data && typeof data === 'object' &&
     data.source === 'moboui-preview' && data.sessionId === sessionId &&
     data.revision === revision && ['ready', 'error', 'log'].includes(data.type ?? '') &&
     (data.message === undefined || typeof data.message === 'string')
